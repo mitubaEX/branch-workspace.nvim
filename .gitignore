@@ -1,0 +1,18 @@
+# Neovim
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Worktrees (example directory)
+.worktrees/
+
+# direnv
+.envrc
+.direnv/
+
+# Test files
+test/
+spec/
