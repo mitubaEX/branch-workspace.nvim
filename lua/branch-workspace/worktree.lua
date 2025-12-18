@@ -56,6 +56,16 @@ function M.create(branch_name, git_root)
     return worktree_path, nil
   end
 
+  -- Ensure parent directory exists
+  local parent_dir = vim.fn.fnamemodify(worktree_path, ":h")
+  if not utils.directory_exists(parent_dir) then
+    utils.debug("Creating parent directory: " .. parent_dir)
+    local success, err = utils.create_directory(parent_dir)
+    if not success then
+      return nil, err
+    end
+  end
+
   utils.info("Creating worktree for branch: " .. branch_name, "🌳")
 
   -- Check if branch exists locally

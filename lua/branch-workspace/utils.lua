@@ -131,4 +131,14 @@ function M.debug(message)
   end
 end
 
+-- Create directory recursively (like mkdir -p)
+function M.create_directory(path)
+  local cmd = string.format("mkdir -p '%s'", path)
+  local result, success = M.execute_command(cmd)
+  if not success then
+    return false, "Failed to create directory: " .. path .. " - " .. (result or "unknown error")
+  end
+  return true, nil
+end
+
 return M
