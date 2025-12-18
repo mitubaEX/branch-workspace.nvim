@@ -262,9 +262,72 @@ Unlike existing git-worktree plugins that focus on worktree operations within Ne
 - Check that the branch name is valid
 - Make sure you have the necessary permissions
 
+## Development
+
+### Running Tests
+
+The plugin includes a comprehensive test suite to ensure reliability.
+
+#### Prerequisites
+
+- Lua 5.1 or later
+- Git 2.15 or later
+
+#### Running the test suite
+
+```bash
+# Run all tests
+./run_tests.sh
+
+# Run individual test suites
+lua tests/test_plugin_logic.lua
+lua tests/test_worktree.lua
+```
+
+#### Test coverage
+
+The test suite includes:
+
+1. **Plugin Logic Tests** (`tests/test_plugin_logic.lua`)
+   - Module loading
+   - Path utilities (`join_paths`, `normalize_path`)
+   - Directory creation and checking
+   - Session name generation
+   - Worktree path generation
+   - Parent directory extraction
+
+2. **Worktree Creation Tests** (`tests/test_worktree.lua`)
+   - Simple worktree creation
+   - Nested worktree with parent directories
+   - Deep nesting with multiple levels
+   - Multiple worktrees in same parent
+   - Directory structure verification
+   - Git worktree list verification
+
+#### Continuous Integration
+
+The project uses GitHub Actions for CI/CD:
+
+- Tests run on every push and pull request
+- Multiple OS support (Ubuntu, macOS)
+- Multiple Lua versions (5.1, 5.2, 5.3, 5.4, LuaJIT)
+- Automatic linting with luacheck
+
+See [`.github/workflows/test.yml`](.github/workflows/test.yml) for details.
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
+
+### Development Workflow
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run the test suite: `./run_tests.sh`
+5. Commit your changes
+6. Push to your fork
+7. Create a Pull Request
 
 ## License
 
